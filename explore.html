@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Careers — PathForge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">⬡ PathForge</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="planner.html">Planner</a>
+      <a href="explore.html" class="active">Explore Paths</a>
+    </div>
+    <a href="planner.html" class="btn-nav">Start Free →</a>
+  </nav>
+
+  <main class="explore-main">
+    <div class="planner-header">
+      <div class="section-label">// CAREER LIBRARY</div>
+      <h1>Explore every path</h1>
+      <p>Browse 50+ curated career paths with real roadmaps, skill requirements & salary ranges.</p>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search careers..." oninput="filterCareers()"/>
+      <div class="filter-chips" id="filterChips">
+        <div class="fchip active" data-cat="all" onclick="filterByCategory('all', this)">All</div>
+        <div class="fchip" data-cat="tech" onclick="filterByCategory('tech', this)">Tech</div>
+        <div class="fchip" data-cat="creative" onclick="filterByCategory('creative', this)">Creative</div>
+        <div class="fchip" data-cat="science" onclick="filterByCategory('science', this)">Science</div>
+        <div class="fchip" data-cat="business" onclick="filterByCategory('business', this)">Business</div>
+        <div class="fchip" data-cat="social" onclick="filterByCategory('social', this)">Social</div>
+        <div class="fchip" data-cat="trades" onclick="filterByCategory('trades', this)">Trades</div>
+        <div class="fchip" data-cat="arts" onclick="filterByCategory('arts', this)">Arts</div>
+      </div>
+    </div>
+
+    <!-- Career grid -->
+    <div class="careers-grid" id="careersGrid"></div>
+
+    <!-- Modal -->
+    <div class="career-modal" id="careerModal" onclick="closeModal(event)">
+      <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/careers.js"></script>
+</body>
+</html>

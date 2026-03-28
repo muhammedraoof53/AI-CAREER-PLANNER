@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Build Your Path — PathForge</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">⬡ PathForge</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="planner.html" class="active">Planner</a>
+      <a href="explore.html">Explore Paths</a>
+    </div>
+    <a href="planner.html" class="btn-nav">Start Free →</a>
+  </nav>
+
+  <main class="planner-main">
+    <div class="planner-header">
+      <div class="section-label">// AI CAREER PLANNER</div>
+      <h1>Let's forge your path</h1>
+      <p>Answer honestly — the AI needs the real you, not the version you think sounds impressive.</p>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+      <span class="progress-label" id="progressLabel">Step 1 of 5</span>
+    </div>
+
+    <!-- Quiz form -->
+    <div class="quiz-container" id="quizContainer">
+
+      <!-- Step 1 -->
+      <div class="quiz-step active" data-step="1">
+        <h2 class="q-title">What topics light you up? <span class="neon">✦</span></h2>
+        <p class="q-sub">Choose all that genuinely interest you (not what sounds smart).</p>
+        <div class="chip-grid" id="interests">
+          <div class="chip" data-val="technology">💻 Technology</div>
+          <div class="chip" data-val="art">🎨 Art & Design</div>
+          <div class="chip" data-val="science">🔬 Science</div>
+          <div class="chip" data-val="business">📊 Business</div>
+          <div class="chip" data-val="people">🤝 Helping People</div>
+          <div class="chip" data-val="writing">✍️ Writing & Media</div>
+          <div class="chip" data-val="nature">🌿 Nature & Environment</div>
+          <div class="chip" data-val="music">🎵 Music & Performing Arts</div>
+          <div class="chip" data-val="sports">⚽ Sports & Fitness</div>
+          <div class="chip" data-val="math">🔢 Math & Logic</div>
+          <div class="chip" data-val="law">⚖️ Law & Justice</div>
+          <div class="chip" data-val="food">🍳 Food & Hospitality</div>
+        </div>
+        <button class="btn-primary step-next" onclick="nextStep(1)">Continue →</button>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="quiz-step" data-step="2">
+        <h2 class="q-title">What kind of work feels natural? <span class="neon">✦</span></h2>
+        <p class="q-sub">Pick the work style that fits you best.</p>
+        <div class="radio-grid">
+          <label class="radio-card">
+            <input type="radio" name="workstyle" value="solo"/>
+            <div class="rc-inner">
+              <span class="rc-icon">🧑‍💻</span>
+              <strong>Working alone</strong>
+              <p>Deep focus, solo projects, minimal meetings</p>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="workstyle" value="team"/>
+            <div class="rc-inner">
+              <span class="rc-icon">👥</span>
+              <strong>Team collaboration</strong>
+              <p>Brainstorming, group energy, shared goals</p>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="workstyle" value="leading"/>
+            <div class="rc-inner">
+              <span class="rc-icon">🎯</span>
+              <strong>Leading others</strong>
+              <p>Directing, deciding, motivating a team</p>
+            </div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="workstyle" value="clients"/>
+            <div class="rc-inner">
+              <span class="rc-icon">🌐</span>
+              <strong>Serving clients</strong>
+              <p>Customer interaction, problem-solving for others</p>
+            </div>
+          </label>
+        </div>
+        <div class="step-btns">
+          <button class="btn-ghost" onclick="prevStep(2)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="quiz-step" data-step="3">
+        <h2 class="q-title">What matters most to you in a career? <span class="neon">✦</span></h2>
+        <p class="q-sub">Rank your top priorities (select up to 3).</p>
+        <div class="chip-grid" id="priorities">
+          <div class="chip" data-val="salary">💰 High Salary</div>
+          <div class="chip" data-val="impact">🌍 Making an Impact</div>
+          <div class="chip" data-val="creativity">🎭 Creative Freedom</div>
+          <div class="chip" data-val="stability">🏠 Job Stability</div>
+          <div class="chip" data-val="growth">📈 Fast Growth</div>
+          <div class="chip" data-val="flexibility">⏰ Work-Life Balance</div>
+          <div class="chip" data-val="recognition">🏆 Recognition & Status</div>
+          <div class="chip" data-val="learning">📚 Continuous Learning</div>
+        </div>
+        <div class="step-btns">
+          <button class="btn-ghost" onclick="prevStep(3)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="quiz-step" data-step="4">
+        <h2 class="q-title">What's your education level? <span class="neon">✦</span></h2>
+        <p class="q-sub">No judgment — this helps calibrate your starting point.</p>
+        <div class="radio-grid single-row">
+          <label class="radio-card">
+            <input type="radio" name="education" value="highschool"/>
+            <div class="rc-inner"><span class="rc-icon">🎒</span><strong>High School</strong></div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="education" value="diploma"/>
+            <div class="rc-inner"><span class="rc-icon">📜</span><strong>Diploma / ITI</strong></div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="education" value="bachelors"/>
+            <div class="rc-inner"><span class="rc-icon">🎓</span><strong>Bachelor's Degree</strong></div>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="education" value="masters"/>
+            <div class="rc-inner"><span class="rc-icon">🏅</span><strong>Master's / PhD</strong></div>
+          </label>
+        </div>
+        <div class="step-btns">
+          <button class="btn-ghost" onclick="prevStep(4)">← Back</button>
+          <button class="btn-primary" onclick="nextStep(4)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="quiz-step" data-step="5">
+        <h2 class="q-title">One last thing — tell us about yourself <span class="neon">✦</span></h2>
+        <p class="q-sub">Optional but powerful. The more specific, the better your roadmap.</p>
+        <div class="text-inputs">
+          <div class="input-group">
+            <label>Your name (optional)</label>
+            <input type="text" id="userName" placeholder="e.g. Arjun" class="text-input"/>
+          </div>
+          <div class="input-group">
+            <label>What's one thing you've done that you're proud of? *</label>
+            <textarea id="userPride" placeholder="e.g. I taught myself to edit videos and made a short film for my school..." class="text-input" rows="3"></textarea>
+          </div>
+          <div class="input-group">
+            <label>What do people usually come to you for help with?</label>
+            <input type="text" id="userHelp" placeholder="e.g. fixing computers, giving advice, explaining things..." class="text-input"/>
+          </div>
+        </div>
+        <div class="step-btns">
+          <button class="btn-ghost" onclick="prevStep(5)">← Back</button>
+          <button class="btn-primary" id="generateBtn" onclick="generateResults()">🔮 Generate My Path</button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class="quiz-step" data-step="6" id="resultsStep">
+        <div class="results-loading" id="loadingState">
+          <div class="loader-ring"></div>
+          <p class="loader-text" id="loaderText">Analyzing your profile...</p>
+        </div>
+        <div class="results-content" id="resultsContent" style="display:none;">
+          <div class="results-header">
+            <div class="section-label">// YOUR AI CAREER REPORT</div>
+            <h2 id="resultsName">Your Career Roadmap</h2>
+          </div>
+          <div id="careerCards" class="career-results"></div>
+          <div class="results-footer">
+            <button class="btn-primary" onclick="restartQuiz()">↺ Try Again with Different Interests</button>
+            <a href="explore.html" class="btn-ghost">Explore All Careers →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/planner.js"></script>
+</body>
+</html>
